@@ -1,0 +1,22 @@
+{
+  "name": "AIU North Zone VC Meet 2026–27 · Integral University",
+  "short_name": "AIU VC Meet",
+  "description": "Official Delegate PWA & Command Portal for the AIU North Zone Vice Chancellors' Meet hosted by Integral University, Lucknow.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06142c",
+  "theme_color": "#0e2a52",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/assets/aiu-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/aiu-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

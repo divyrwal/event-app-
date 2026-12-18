@@ -1,0 +1,8 @@
+node_modules/
+.next/
+dist/
+.env
+*.log
+*.tsbuildinfo
+data/runtime-store.json
+apps/api/data/runtime-store.json
