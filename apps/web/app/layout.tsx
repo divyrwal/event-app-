@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import { IosInstallPrompt } from '@/components/IosInstallPrompt';
 
 export const metadata: Metadata = {
   title: "AIU North Zone VC Meet 2026–27 · Delegate PWA & Command Portal",
@@ -33,7 +34,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-paper text-ink">{children}</body>
+      <body className="min-h-screen bg-paper text-ink">
+        {children}
+        <IosInstallPrompt />
+      </body>
     </html>
   );
 }
