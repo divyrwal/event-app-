@@ -1074,8 +1074,8 @@ export default function AdminPanelPage() {
                     <tr>
                       <th className="px-3 py-2">Delegate &amp; University</th>
                       <th className="px-3 py-2">Companions</th>
-                      <th className="px-3 py-2">Dietary</th>
-                      <th className="px-3 py-2">VIP Lounge Beverage &amp; Mobility</th>
+                      <th className="px-3 py-2">Food &amp; Sugar</th>
+                      <th className="px-3 py-2">Medical / Mobility &amp; Beverage</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--hair)] bg-white">
@@ -1085,9 +1085,19 @@ export default function AdminPanelPage() {
                           {d.vcName} ({d.universityName})
                         </td>
                         <td className="px-3 py-2">{d.accompanyingGuests.length}</td>
-                        <td className="px-3 py-2">{d.dietaryNotes}</td>
+                        <td className="px-3 py-2">
+                          <span className="font-semibold text-navy">{d.dietaryNotes}</span>
+                          <div className="text-[11px] font-semibold text-amber-800">
+                            {d.sugarPreference || 'Regular Sugar'}
+                          </div>
+                        </td>
                         <td className="px-3 py-2 text-[12px]">
-                          {d.loungeMemory.beveragePreference} · {d.loungeMemory.mobilityAccess}
+                          <div>
+                            {d.loungeMemory.beveragePreference} · {d.loungeMemory.mobilityAccess}
+                          </div>
+                          {d.medicalNotes && (
+                            <div className="text-[11px] font-medium text-red-700">Medical: {d.medicalNotes}</div>
+                          )}
                         </td>
                       </tr>
                     ))}
@@ -1564,9 +1574,43 @@ export default function AdminPanelPage() {
                 Enable Need-to-Know Privacy (Hide room number &amp; GPS from Sub-Committees and Peer List)
               </label>
 
-              {/* VIP Lounge Memory */}
+              {/* VIP Lounge Memory & Medical */}
               <div className="sm:col-span-2 mt-2 border-t border-[var(--hair)] pt-3">
-                <div className="label text-gold">VIP Lounge Memory &amp; Dietary</div>
+                <div className="label text-gold">Food, Sugar, Medical &amp; VIP Lounge</div>
+              </div>
+              <div>
+                <label className="text-[11px] font-semibold uppercase text-muted">Food Preference</label>
+                <select
+                  value={editingGuest.dietaryNotes}
+                  onChange={(e) => setEditingGuest({ ...editingGuest, dietaryNotes: e.target.value })}
+                  className="iul-input mt-1"
+                >
+                  <option value="Vegetarian">Vegetarian</option>
+                  <option value="Non-Vegetarian">Non-Vegetarian</option>
+                  <option value="Eggetarian">Eggetarian</option>
+                  <option value="Sattvic">Jain / Sattvic</option>
+                  <option value="No Onion / No Garlic">No Onion / No Garlic</option>
+                </select>
+              </div>
+              <div>
+                <label className="text-[11px] font-semibold uppercase text-muted">Sugar Preference</label>
+                <select
+                  value={editingGuest.sugarPreference || 'Regular Sugar'}
+                  onChange={(e) => setEditingGuest({ ...editingGuest, sugarPreference: e.target.value })}
+                  className="iul-input mt-1"
+                >
+                  <option value="Regular Sugar">Regular Sugar</option>
+                  <option value="Sugar-Free">Sugar-Free (Diabetic Friendly)</option>
+                  <option value="Low Sugar">Low Sugar</option>
+                </select>
+              </div>
+              <div className="sm:col-span-2">
+                <label className="text-[11px] font-semibold uppercase text-muted">Medical Issues / Allergies / Special Notes</label>
+                <input
+                  value={editingGuest.medicalNotes || ''}
+                  onChange={(e) => setEditingGuest({ ...editingGuest, medicalNotes: e.target.value })}
+                  className="iul-input mt-1"
+                />
               </div>
               <div>
                 <label className="text-[11px] font-semibold uppercase text-muted">Beverage Preference</label>
@@ -1610,6 +1654,9 @@ export default function AdminPanelPage() {
                       universityName: editingGuest.universityName,
                       phone: editingGuest.phone,
                       liaisonName: editingGuest.liaisonName,
+                      dietaryNotes: editingGuest.dietaryNotes,
+                      sugarPreference: editingGuest.sugarPreference,
+                      medicalNotes: editingGuest.medicalNotes,
                       security: editingGuest.security,
                       loungeMemory: editingGuest.loungeMemory,
                     },

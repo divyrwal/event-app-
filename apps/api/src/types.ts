@@ -153,6 +153,8 @@ export interface DelegateRecord {
   consentGps: boolean;
   kitCollected: boolean;
   dietaryNotes: string;
+  sugarPreference: string;
+  medicalNotes: string;
   liaisonName: string;
   liaisonPhone: string;
   isSubstitute: boolean;

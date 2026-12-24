@@ -31,7 +31,7 @@ export class EventStore {
       if (fs.existsSync(STORE_PATH)) {
         const raw = fs.readFileSync(STORE_PATH, 'utf-8');
         const parsed = JSON.parse(raw) as StoreState;
-        if (parsed.delegates?.[0]?.security && parsed.briefcaseDocs) {
+        if (parsed.delegates?.[0]?.security && parsed.briefcaseDocs && parsed.delegates[0].sugarPreference !== undefined) {
           return parsed;
         }
       }

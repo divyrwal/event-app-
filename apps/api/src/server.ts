@@ -96,6 +96,8 @@ app.post('/api/v1/auth/register/vc', (req, res) => {
     departureTime = '17 Mar 2027 · 07:30 PM',
     spouseName = '',
     dietaryNotes = 'Vegetarian',
+    sugarPreference = 'Regular Sugar',
+    medicalNotes = '',
     securityTier = 'STANDARD_VIP',
     psoName = '',
     psoPhone = '',
@@ -105,7 +107,7 @@ app.post('/api/v1/auth/register/vc', (req, res) => {
     restrictedPrivacy = false,
     beveragePreference = 'Masala Tea',
     mobilityAccess = 'Standard',
-    newspaperPreference = 'The Hindu',
+    newspaperPreference = 'The Times of India',
   } = req.body ?? {};
 
   if (!vcName || !universityName || !email || !phone) {
@@ -145,6 +147,8 @@ app.post('/api/v1/auth/register/vc', (req, res) => {
     consentGps: true,
     kitCollected: false,
     dietaryNotes,
+    sugarPreference,
+    medicalNotes,
     liaisonName: 'Prof. Mohd. Haris Siddiqui',
     liaisonPhone: '+91 94554 55786',
     isSubstitute: false,
@@ -379,6 +383,8 @@ app.put('/api/v1/guest/:delegateId/travel', (req, res) => {
   if (req.body.travel) delegate.travel = { ...delegate.travel, ...req.body.travel };
   if (req.body.accompanyingGuests) delegate.accompanyingGuests = req.body.accompanyingGuests;
   if (req.body.dietaryNotes !== undefined) delegate.dietaryNotes = req.body.dietaryNotes;
+  if (req.body.sugarPreference !== undefined) delegate.sugarPreference = req.body.sugarPreference;
+  if (req.body.medicalNotes !== undefined) delegate.medicalNotes = req.body.medicalNotes;
   if (req.body.loungeMemory) delegate.loungeMemory = { ...delegate.loungeMemory, ...req.body.loungeMemory };
   if (req.body.security) delegate.security = { ...delegate.security, ...req.body.security };
   if (typeof req.body.consentGps === 'boolean') delegate.consentGps = req.body.consentGps;
@@ -563,6 +569,8 @@ app.patch('/api/v1/admin/delegates/:id', (req, res) => {
     'journeyStatus',
     'kitCollected',
     'dietaryNotes',
+    'sugarPreference',
+    'medicalNotes',
     'liaisonName',
     'liaisonPhone',
     'photoUrl',

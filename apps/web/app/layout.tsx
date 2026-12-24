@@ -6,10 +6,20 @@ export const metadata: Metadata = {
   description:
     "Official Delegate PWA and Integral University Command Portal for the AIU North Zone Vice Chancellor's Meet 2026–27, Lucknow.",
   manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'AIU VC Meet',
+  },
+  icons: {
+    icon: '/assets/aiu-logo.png',
+    apple: '/assets/aiu-logo.png',
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: '#0e2a52',
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

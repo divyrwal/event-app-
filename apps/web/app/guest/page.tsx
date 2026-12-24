@@ -150,6 +150,8 @@ function GuestPwaInner() {
     newspaperPreference: '',
   });
   const [dietaryDraft, setDietaryDraft] = useState('Vegetarian');
+  const [sugarDraft, setSugarDraft] = useState('Regular Sugar');
+  const [medicalDraft, setMedicalDraft] = useState('');
   const [securityDraft, setSecurityDraft] = useState<SecurityProfile>({
     tier: 'STANDARD_VIP',
     psoName: '',
@@ -244,6 +246,8 @@ function GuestPwaInner() {
       setCompanionsDraft(dash.delegate.accompanyingGuests || []);
       setLoungeDraft(dash.delegate.loungeMemory);
       setDietaryDraft(dash.delegate.dietaryNotes || 'Vegetarian');
+      setSugarDraft(dash.delegate.sugarPreference || 'Regular Sugar');
+      setMedicalDraft(dash.delegate.medicalNotes || '');
       setSecurityDraft(dash.delegate.security);
     } catch {
       const cached = localStorage.getItem(`vc_offline_dash_${id}`);
@@ -338,6 +342,8 @@ function GuestPwaInner() {
       body: JSON.stringify({
         loungeMemory: loungeDraft,
         dietaryNotes: dietaryDraft,
+        sugarPreference: sugarDraft,
+        medicalNotes: medicalDraft,
         security: securityDraft,
       }),
     });
@@ -546,8 +552,9 @@ function GuestPwaInner() {
         {isNewRegistration && (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-sharp border border-gold bg-amber-50 px-5 py-3 text-[13.5px] text-navy">
             <span>
-              <strong>Registration Complete!</strong> Please review your Security Protocol, Dietary &amp; VIP Lounge
-              preferences below so our Hospitality Team prepares everything before you land.
+              <strong>Registration Complete!</strong> Please share your additional details below (Food Veg/Non-Veg,
+              Sugar/Sugar-Free, Medical requirements &amp; Security protocol) so our Hospitality &amp; Medical team
+              prepares everything before you land.
             </span>
             <button
               type="button"
@@ -1029,23 +1036,28 @@ function GuestPwaInner() {
 
                 <div className="rounded-sharp border border-[var(--hair)] bg-white p-4">
                   <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-gold">
-                    <Coffee size={13} /> Beverage &amp; Dietary
+                    <Coffee size={13} /> Food, Sugar &amp; Beverage
                   </div>
-                  <div className="mt-2 text-[15px] font-semibold text-navy">{delegate.loungeMemory.beveragePreference}</div>
-                  <div className="mt-1 text-[13px] text-muted">Dietary: {delegate.dietaryNotes}</div>
+                  <div className="mt-2 text-[15px] font-semibold text-navy">
+                    {delegate.dietaryNotes} · {delegate.sugarPreference || 'Regular Sugar'}
+                  </div>
+                  <div className="mt-1 text-[13px] text-muted">Beverage: {delegate.loungeMemory.beveragePreference}</div>
                 </div>
 
                 <div className="rounded-sharp border border-[var(--hair)] bg-white p-4">
-                  <div className="text-[11px] font-bold uppercase text-gold">Mobility &amp; Newspaper</div>
-                  <div className="mt-2 text-[15px] font-semibold text-navy">{delegate.loungeMemory.mobilityAccess}</div>
-                  <div className="mt-1 text-[13px] text-muted">
+                  <div className="text-[11px] font-bold uppercase text-gold">Medical, Mobility &amp; Newspaper</div>
+                  <div className="mt-2 text-[14px] font-semibold text-navy">{delegate.loungeMemory.mobilityAccess}</div>
+                  <div className="mt-1 text-[12.5px] text-ink">
+                    Medical / Notes: {delegate.medicalNotes || 'None reported'}
+                  </div>
+                  <div className="mt-1 text-[12.5px] text-muted">
                     Newspaper: {delegate.loungeMemory.newspaperPreference}
                   </div>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSaveLounge} className="mt-5 space-y-5">
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-4 md:grid-cols-3">
                   <div>
                     <label className="mb-1 block text-[11.5px] font-semibold uppercase text-navy">
                       Security Protocol Level
@@ -1063,7 +1075,7 @@ function GuestPwaInner() {
                   </div>
                   <div>
                     <label className="mb-1 block text-[11.5px] font-semibold uppercase text-navy">
-                      Dietary Preference
+                      Food Preference (Veg / Non-Veg)
                     </label>
                     <select
                       value={dietaryDraft}
@@ -1071,10 +1083,39 @@ function GuestPwaInner() {
                       className="iul-input"
                     >
                       <option value="Vegetarian">Vegetarian</option>
-                      <option value="Sattvic">Sattvic</option>
+                      <option value="Non-Vegetarian">Non-Vegetarian</option>
+                      <option value="Eggetarian">Eggetarian</option>
+                      <option value="Sattvic">Jain / Sattvic</option>
                       <option value="No Onion / No Garlic">No Onion / No Garlic</option>
                     </select>
                   </div>
+                  <div>
+                    <label className="mb-1 block text-[11.5px] font-semibold uppercase text-navy">
+                      Sugar Preference
+                    </label>
+                    <select
+                      value={sugarDraft}
+                      onChange={(e) => setSugarDraft(e.target.value)}
+                      className="iul-input"
+                    >
+                      <option value="Regular Sugar">Regular Sugar</option>
+                      <option value="Sugar-Free">Sugar-Free (Diabetic Friendly)</option>
+                      <option value="Low Sugar">Low Sugar</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-[11.5px] font-semibold uppercase text-navy">
+                    Medical Issues, Allergies or Special Requirements
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={medicalDraft}
+                    onChange={(e) => setMedicalDraft(e.target.value)}
+                    placeholder="e.g. Diabetic meal timing, nut/dairy allergy, blood pressure care, wheelchair/lift access"
+                    className="iul-input"
+                  />
                 </div>
 
                 {securityDraft.tier !== 'STANDARD_VIP' && (
@@ -1147,7 +1188,7 @@ function GuestPwaInner() {
                     <input
                       value={loungeDraft.newspaperPreference}
                       onChange={(e) => setLoungeDraft({ ...loungeDraft, newspaperPreference: e.target.value })}
-                      placeholder="e.g., The Hindu, Indian Express"
+                      placeholder="e.g., The Times of India, Hindustan Times"
                       className="iul-input"
                     />
                   </div>
